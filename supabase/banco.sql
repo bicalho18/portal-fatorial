@@ -31,6 +31,12 @@ $$;
 revoke all on function public.eh_admin() from public;
 grant execute on function public.eh_admin() to anon, authenticated;
 
+-- Projetos novos do Supabase não liberam tabelas para a API por padrão.
+-- Estas permissões só abrem a porta: quem pode fazer o quê continua definido pelas regras (policies) abaixo.
+grant usage on schema public to anon, authenticated;
+grant select, insert on public.portal_docs to anon;
+grant select, insert, update, delete on public.portal_docs to authenticated;
+
 drop policy if exists "conteudo publico" on public.portal_docs;
 drop policy if exists "visitante envia pedido" on public.portal_docs;
 drop policy if exists "admin faz tudo" on public.portal_docs;
