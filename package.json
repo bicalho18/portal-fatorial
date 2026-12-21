@@ -1,0 +1,7 @@
+{
+  "name": "portal-fatorial",
+  "private": true,
+  "type": "module",
+  "scripts": { "verificar": "node testes/verificar.mjs" },
+  "devDependencies": { "axe-core": "4.10.2" }
+}

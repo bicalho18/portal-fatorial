@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Fatorial</title>
+<meta name="claude:search" content="Portal do Fatorial, de ergonomia e fatores humanos: serviços de análise ergonômica (AEP e AET), treinamentos, palestras e consultoria; calculadoras gratuitas de triagem NIOSH, RULA, REBA, Moore e Garg e NASA-TLX, com memorial de cálculo; um guia de métodos de ergonomia com seletor "Qual método usar?"; o ErgoVis, análise postural por vídeo processada no navegador; demonstrações das plataformas ErgoSentry e PsicoRisco; jogos de fatores humanos para SIPAT e DDS; e um formulário para pedir proposta ou demonstração. O dono edita os serviços e lê os pedidos num painel restrito. Visual em branco, azul-marinho e verde, com vinheta animada do logotipo.">
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="splash" hidden><video id="sv" src="media/logo-anim.mp4" muted playsinline preload="auto" aria-label="Vinheta do logotipo Fatorial"></video><button class="btn ghost sm" id="skip" type="button">Pular</button></div>
+
+<div id="site">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<section class="util" aria-label="Atalhos"><div class="wrap"><span>Ergonomia e fatores humanos · serviços, ferramentas e treinamentos</span><nav><a href="#cadastro">Pedir proposta</a><a href="#painel" id="adm-link" hidden>Painel do administrador</a></nav></div></section>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Fatorial, início"><img src="img/logo.webp" alt="Fatorial" width="114" height="38"><img class="ico" src="img/icon.webp" alt="Fatorial"></a>
+    <nav class="links" id="links" aria-label="Principal"><a href="#servicos">Serviços</a><a href="#ferramentas">Ferramentas</a><a href="#metodos">Métodos</a><a href="ergovis/index.html">ErgoVis</a><a href="#plataformas">Plataformas</a><a href="#jogos">Jogos</a><a href="#faq">Dúvidas</a></nav>
+    <a class="btn" href="#cadastro" data-int="Proposta de serviço">Pedir proposta</a>
+    <button class="btn ghost menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+<section class="band" id="inicio">
+  <div class="wrap hero">
+    <div>
+      <h1>Ergonomia e fatores humanos aplicados ao trabalho real</h1>
+      <p class="lead">Análises ergonômicas, treinamentos, palestras e consultoria, com ferramentas próprias de apoio à análise: calculadoras de triagem, o ErgoVis para postura por vídeo e jogos de fatores humanos para SIPAT e DDS.</p>
+      <div class="hero-cta"><a class="btn" href="#cadastro" data-int="Proposta de serviço">Pedir proposta</a><a class="btn ghost" href="#ferramentas">Testar as ferramentas</a></div>
+    </div>
+    <nav class="hero-list" aria-label="O que há no portal">
+      <a href="#servicos"><b>Serviços técnicos</b><span>AEP e AET, treinamentos, palestras e consultoria</span></a>
+      <a href="#ferramentas"><b>Ferramentas gratuitas</b><span>NIOSH, RULA, REBA, Moore e Garg e NASA-TLX, sem cadastro</span></a>
+      <a href="ergovis/index.html"><b>ErgoVis</b><span>Postura por vídeo, processada no seu navegador</span></a>
+      <a href="#jogos"><b>Jogos para SIPAT e DDS</b><span>Demonstração para projetar na TV ou abrir no celular</span></a>
+    </nav>
+  </div>
+</section>
+
+<section class="band" id="servicos">
+  <div class="wrap">
+    <div class="head"><div><h2>Serviços Fatorial</h2><p class="mute">Prestados diretamente pelo Fatorial. Escopo, prazo e valor são definidos em proposta, antes de qualquer contratação.</p></div><a class="btn" href="#cadastro" data-int="Proposta de serviço">Pedir proposta</a></div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band mint" id="ferramentas">
+  <div class="wrap">
+    <div class="head"><div><h2>Ferramentas gratuitas de análise</h2><p class="mute">Calcule agora, sem cadastro. Os mesmos motores de cálculo da plataforma ErgoSentry, que gera o laudo completo com fotos, plano de ação e histórico.</p></div><button class="btn ghost" type="button" id="tool-reset">Limpar valores</button></div>
+    <div class="seg2" id="tool-tabs" role="group" aria-label="Método"><button type="button" data-tool="niosh">Levantamento de carga (NIOSH)</button><button type="button" data-tool="rula">Postura de membros superiores (RULA)</button><button type="button" data-tool="reba">Postura de corpo inteiro (REBA)</button><button type="button" data-tool="mg">Membros superiores (Moore e Garg)</button><button type="button" data-tool="tlx">Carga mental (NASA-TLX)</button><a class="seg-link" href="ergovis/index.html">Postura por vídeo (ErgoVis) <span aria-hidden="true">→</span></a></div>
+    <div class="tool">
+      <div class="panel" id="tool-form"></div>
+      <div id="tool-res" aria-live="polite"></div>
+    </div>
+    <p class="small mute" style="margin-top:12px">Resultado de triagem: não substitui a análise ergonômica do trabalho feita por profissional habilitado.</p>
+    <a class="ev-band" href="ergovis/index.html">
+      <span class="ev-ico" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="m10 25 8-16 8 16M10 25h16M14 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="9" r="3" fill="currentColor"/><circle cx="10" cy="25" r="3" fill="currentColor"/><circle cx="26" cy="25" r="3" fill="currentColor"/></svg></span>
+      <span class="ev-t"><b>Novo: ErgoVis, análise postural por vídeo</b><span>Carregue uma filmagem de perfil e veja tronco, braço e cotovelo ao longo do tempo, com trechos para revisar e relatório. O vídeo é processado no seu navegador e não sai do computador.</span></span>
+      <span class="btn">Abrir o ErgoVis</span>
+    </a>
+  </div>
+</section>
+
+<section class="band" id="metodos">
+  <div class="wrap">
+    <div class="head"><div><h2>Guia de métodos de ergonomia</h2><p class="mute">Qual método usar em cada situação, que dados ele pede, como ler o resultado e onde estão os limites. Resumos feitos pelo Fatorial a partir das publicações originais, com a referência de cada um. Confira a fonte antes de aplicar.</p></div></div>
+    <div class="mt-sel panel">
+      <h3>Qual método usar?</h3>
+      <div class="mt-q">
+        <label class="fld" for="mt-nec">O que você quer avaliar?<select id="mt-nec"></select></label>
+        <label class="fld" for="mt-tipo">Como é a tarefa?<select id="mt-tipo"><option value="ciclica">Cíclica, com ciclos que se repetem</option><option value="variada">Variada ou não cíclica, como manutenção</option></select></label>
+      </div>
+      <div id="mt-sug" aria-live="polite"></div>
+    </div>
+    <div class="mt-bar">
+      <label class="fld mt-busca" for="mt-busca">Buscar no guia<input id="mt-busca" type="search" placeholder="Ex.: RULA, repetitivo, psicossocial" autocomplete="off"></label>
+      <span class="small mute" id="mt-cont" role="status"></span>
+    </div>
+    <div class="chips" id="mt-areas" role="group" aria-label="Filtrar por área"></div>
+    <div id="mt-lista" class="mt-lista"></div>
+    <p class="small mute" style="margin-top:12px">Revisado em dezembro de 2026. Lista de partida, não exaustiva: existem muitos outros métodos e variantes. Métodos proprietários são apenas descritos aqui; a aplicação exige licença dos detentores.</p>
+  </div>
+</section>
+
+<section class="band plat" id="plataformas">
+  <div class="wrap">
+    <div class="head"><div><h2>Plataformas Fatorial</h2><p>Software para consultores e empresas fazerem a gestão ergonômica e psicossocial exigida pela NR-17 e pela NR-1.</p></div></div>
+    <div class="plats">
+      <article class="pf">
+        <span class="k">Gestão ergonômica · NR-17 e GRO</span><h3>ErgoSentry</h3>
+        <p>AEP e AET com métodos calculados automaticamente, inventário de riscos, plano de ação e laudo por empresa.</p>
+        <ul><li>RULA, NIOSH, Moore e Garg, NASA-TLX, Rodgers e NHO-11</li><li>Painel executivo com maturidade da gestão ergonômica</li><li>Plano de ação com prazos e responsáveis</li><li>Laudo da empresa pronto para imprimir</li></ul>
+        <a class="btn" href="#cadastro" data-int="Demonstração ErgoSentry">Pedir demonstração</a>
+      </article>
+      <article class="pf">
+        <span class="k">Riscos psicossociais · NR-1</span><h3>PsicoRisco</h3>
+        <p>Pesquisa psicossocial com COPSOQ II, COPSOQ III e HSE-IT: coleta anônima pelo celular, tabulação automática, mapa de risco e plano de ação.</p>
+        <ul><li>Anonimato com assinatura cega: sabe quem respondeu, nunca o que respondeu</li><li>Resultados só para grupos com o mínimo de respostas</li><li>Convites por link, QR code ou e-mail</li><li>Relatório para integrar ao PGR</li></ul>
+        <a class="btn" href="#cadastro" data-int="Demonstração PsicoRisco">Pedir demonstração</a>
+      </article>
+      <article class="pf">
+        <span class="k">Postura por vídeo · apoio à AEP</span><h3>ErgoVis</h3>
+        <p>Observação postural em vídeo com detector de pose: ângulos de tronco, braço e cotovelo, linha do tempo, trechos para revisão profissional e relatório.</p>
+        <ul><li>Grátis no navegador, sem enviar o vídeo</li><li>Versão para Windows que funciona sem internet</li><li>Sessões salvas para continuar depois</li><li>Exporta CSV, JSON e relatório para imprimir ou salvar em PDF</li></ul>
+        <div class="pf-b"><a class="btn" href="ergovis/index.html">Abrir o ErgoVis</a><a class="btn ghost" href="#cadastro" data-int="ErgoVis para Windows">Quero a versão Windows</a></div>
+      </article>
+      <article class="pf">
+        <span class="k">SIPAT e engajamento</span><h3>Jogos para SIPAT</h3>
+        <p>Dinâmicas de fatores humanos para SIPAT e DDS: DDS por área, teste do cérebro, desafio relâmpago e placar por equipe.</p>
+        <ul><li>Projeta na TV ou abre no celular, sem instalar</li><li>DDS de 5 minutos para manutenção, operação, logística, frota, escritório e saúde</li><li>Cartão de bolso e roteiro do facilitador para imprimir</li><li>Facilitação presencial opcional</li></ul>
+        <div class="pf-b"><a class="btn" href="#jogos">Jogar a demonstração</a><a class="btn ghost" href="#cadastro" data-int="Jogos para SIPAT">Pedir proposta</a></div>
+      </article>
+    </div>
+    <p class="small" style="margin-top:14px;opacity:.8">Condições de contratação sob consulta, apresentadas em proposta. Os itens do COPSOQ e do HSE-IT são carregados na versão oficial validada que a empresa está autorizada a usar.</p>
+  </div>
+</section>
+
+<section class="band jogos" id="jogos">
+  <div class="wrap" id="jogos-app">
+    <div class="head"><div><span class="k">SIPAT · DDS · Semana de prevenção</span><h2>Jogos de fatores humanos</h2><p>Dinâmicas prontas para projetar na TV ou abrir no celular: DDS de 5 minutos por área, teste do cérebro, desafio relâmpago, cartão de bolso e placar por equipe. Experimente aqui de graça.</p></div><a class="btn" href="#cadastro" data-int="Jogos para SIPAT">Levar para a minha SIPAT</a></div>
+    <div class="seg2 jg-tabs" id="jg-tabs" role="group" aria-label="Jogo"></div>
+    <div id="jg-body"></div>
+    <p class="small jg-note">Versão de demonstração, com conteúdo genérico. A versão para a sua empresa é definida em proposta.</p>
+  </div>
+</section>
+
+<section class="band mint" id="faq">
+  <div class="wrap two">
+    <div><h2>Perguntas frequentes</h2><p class="mute" style="margin-top:12px">Sobre as ferramentas e a contratação.</p></div>
+    <div class="faq">
+      <details><summary>As ferramentas gratuitas substituem a AEP ou a AET?</summary><p>Não. As calculadoras e o ErgoVis são de triagem e apoio à análise. Os resultados devem ser avaliados por profissional competente e não substituem a observação do trabalho real nem a avaliação técnica.</p></details>
+      <details><summary>O vídeo usado no ErgoVis sai do meu computador?</summary><p>Não. O vídeo é aberto e processado no seu navegador. O portal envia ao navegador apenas o detector de pose, com cerca de 7 MB, e nenhum quadro do vídeo é enviado de volta.</p></details>
+      <details><summary>Pedir proposta gera alguma cobrança?</summary><p>Não. Enviar o formulário não gera cobrança, contratação ou reserva. Escopo, prazos, valores e condições são apresentados antes de qualquer aceite.</p></details>
+      <details><summary>O Fatorial certifica produtos ou empresas?</summary><p>Não. O Fatorial é independente e não é órgão oficial, entidade certificadora nem representante de associação profissional.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cadastro">
+  <div class="wrap two">
+    <div><h2>Pedir proposta ou demonstração</h2><p class="mute" style="margin-top:12px;max-width:52ch">Conte o que você precisa. A resposta vem pelo e-mail informado, para entender o contexto e, se fizer sentido, enviar uma proposta. Enviar este formulário não gera cobrança, contratação ou reserva.</p></div>
+    <form class="form" id="f-cad">
+      <label>Nome<input id="f-nome" required autocomplete="name" maxlength="120"></label>
+      <label>E-mail profissional<input id="f-mail" type="email" required autocomplete="email" maxlength="160"></label>
+      <label><span>Empresa ou instituição <span class="small mute">(opcional)</span></span><input id="f-org" autocomplete="organization" maxlength="160"></label>
+      <label>Interesse<select id="f-int"><option>Proposta de serviço</option><option>Análise ergonômica (AEP/AET)</option><option>Treinamento</option><option>Palestra</option><option>Consultoria</option><option>Jogos para SIPAT</option><option>Demonstração ErgoSentry</option><option>Demonstração PsicoRisco</option><option>ErgoVis para Windows</option></select></label>
+      <label class="full"><span>Mensagem <span class="small mute">(opcional)</span></span><textarea id="f-msg" rows="4" maxlength="1000"></textarea></label>
+      <p class="small mute full" id="f-aviso">Usamos estes dados apenas para responder a este pedido. Não envie prontuários, laudos médicos, CPF, vídeos de trabalhadores ou outros dados sensíveis por aqui.</p>
+      <div class="full"><button class="btn" type="submit" id="f-btn">Enviar pedido</button></div>
+      <p class="ok full" id="f-ok" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="fl" href="#inicio"><img src="img/logo.webp" alt="Fatorial"></a><p style="margin-top:12px;font-size:14px;max-width:36ch">Ergonomia e fatores humanos: serviços técnicos, ferramentas de apoio à análise e treinamentos.</p></div>
+      <div><h3>Portal</h3><ul><li><a href="#servicos">Serviços</a></li><li><a href="#ferramentas">Ferramentas gratuitas</a></li><li><a href="#metodos">Guia de métodos</a></li><li><a href="ergovis/index.html">ErgoVis</a></li><li><a href="#plataformas">ErgoSentry e PsicoRisco</a></li><li><a href="#jogos">Jogos para SIPAT</a></li></ul></div>
+      <div><h3>Contato</h3><ul><li><a href="#cadastro">Pedir proposta ou demonstração</a></li><li><a href="#faq">Perguntas frequentes</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>O Fatorial é independente. Não é órgão oficial, entidade certificadora nem representante de associação profissional.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="cookie" id="cookie" role="region" aria-label="Aviso de armazenamento" hidden><p>Este site guarda neste navegador apenas preferências de uso, como este aviso, os valores das calculadoras e o placar dos jogos.</p><button class="btn sm" id="cookie-ok" type="button">Entendi</button></div>
+
+</div>
+
+<div id="painel" hidden></div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/metodos.js"></script>
+<script src="js/jogos.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

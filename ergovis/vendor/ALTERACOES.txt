@@ -1,0 +1,12 @@
+Fatorial — alterações na distribuição web do ErgoVis
+
+pose_landmarker_lite.task.b64.txt contém o arquivo pose_landmarker_lite.task
+original do MediaPipe (Google, Apache 2.0) codificado em base64, sem outra
+alteração. Após a decodificação, os bytes são idênticos ao original
+(SHA-256 59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a,
+conforme asset-manifest.json). A codificação existe porque a hospedagem do
+portal não serve a extensão .task.
+
+vision_bundle.mjs e wasm/* são redistribuídos sem alterações.
+O model card oficial está em:
+https://storage.googleapis.com/mediapipe-assets/Model%20Card%20BlazePose%20GHUM%203D.pdf
