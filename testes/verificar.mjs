@@ -46,6 +46,8 @@ async function abrir(url, vp, semVinheta = true) {
   const erros = [], fora = [];
   page.on('pageerror', e => erros.push(String(e))); page.on('console', m => m.type() === 'error' && erros.push(m.text()));
   page.on('request', r => { if (!r.url().startsWith(BASE) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) fora.push(r.url()); });
+  /* Os testes usam bancos simulados: o config.js real (Supabase de produção) fica de fora */
+  await page.route(BASE + '/js/config.js', r => r.fulfill({ contentType: 'text/javascript', body: 'window.FATORIAL_CONFIG={};' }));
   if (semVinheta) await page.addInitScript(() => { try { sessionStorage.setItem('fatorial-vinheta', '1'); } catch (e) {} });
   await page.goto(BASE + url); await page.waitForTimeout(1200);
   return { ctx, page, erros, fora };
@@ -242,6 +244,7 @@ await etapa('Memorial de cálculo e avisos', async () => {
 await etapa('Memorial sem downloads', async () => {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, acceptDownloads: true }); const page = await ctx.newPage();
   await page.addInitScript(() => { try { sessionStorage.setItem('fatorial-vinheta', '1'); } catch (e) {} });
+  await page.route(BASE + '/js/config.js', r => r.fulfill({ contentType: 'text/javascript', body: 'window.FATORIAL_CONFIG={};' }));
   await page.goto(BASE + '/index.html'); await page.waitForTimeout(1200);
   const [d] = await Promise.all([page.waitForEvent('download', { timeout: 8000 }), page.click('#tool-memo')]);
   const txt = fs.readFileSync(await d.path(), 'utf8');
