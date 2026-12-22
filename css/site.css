@@ -377,3 +377,15 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none}
 .grp .tf{grid-template-columns:minmax(0,1fr);gap:10px}
 .grp div.fld{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:-4px}
 .grp .check input{flex:none}
+
+/* Pacote NR-1 + AEP */
+.nr1{background:var(--navy);color:#fff}
+.nr1 .lead,.nr1 .nr1-lista span{color:#c8d4e4}
+.nr1 .k{display:inline-block;background:#00773a;color:#fff;font-weight:600;font-size:14px;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.nr1 h2{color:#fff;margin-bottom:14px}
+.nr1 .btn.ghost{color:#fff;border-color:#5f7899}
+.nr1-lista{list-style:none;margin:0;padding:0;display:grid;gap:12px;align-content:center}
+.nr1-lista li{background:#13284a;border-radius:12px;padding:14px 16px;display:grid;gap:2px}
+.nr1-lista b{color:#7ee3a8}
+/* campo isca contra robôs: fora da tela, sem foco */
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}

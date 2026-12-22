@@ -23,7 +23,7 @@ for (const f of todos.filter(f => f.endsWith('.html'))) {
 }
 const FICTICIOS = ['fatorial.example', '5555-0100', 'Altura Industrial', 'Kinetica Labs', 'Eixo Robótica', 'Movere Tech', 'Ergo Consultoria Sul', 'Torq Ferramentas', 'Posto Mobiliário', 'Preços de exemplo', 'exemplos fictícios', 'Curso on-line de AET'];
 for (const f of textos) { const t = ler(f); const achou = FICTICIOS.filter(x => t.includes(x)); ok(`Sem dados fictícios: ${f}`, !achou.length, achou.join(', ')); }
-for (const f of textos) { const t = ler(f).replace(/\/\*[\s\S]*?\*\//g, ''); const ext = (t.match(/(?:src|href)=["']https?:\/\/[^"']+|url\(\s*["']?https?:\/\/[^)"']+|@import\s+["']https?:[^"']+/g) || []).filter(u => !/claude\.ai/.test(u)); ok(`Sem recursos de outros sites: ${f}`, !ext.length, ext.slice(0, 2).join(' ')); }
+for (const f of textos) { const t = ler(f).replace(/\/\*[\s\S]*?\*\//g, ''); const ext = (t.match(/(?:src|href)=["']https?:\/\/[^"']+|url\(\s*["']?https?:\/\/[^)"']+|@import\s+["']https?:[^"']+/g) || []).filter(u => !/claude\.ai|bicalho18\.github\.io\/portal-fatorial/.test(u)); ok(`Sem recursos de outros sites: ${f}`, !ext.length, ext.slice(0, 2).join(' ')); }
 for (const f of todos.filter(f => /\.(html|css)$/.test(f))) {
   const t = ler(f), dir = path.dirname(f), refs = [...t.matchAll(/(?:src|href)=["']([^"'#:]+?)["']|url\(\s*["']?([^)"':]+?)["']?\s*\)/g)].map(m => m[1] || m[2]).filter(r => r && !r.startsWith('data') && !r.startsWith('//'));
   const falta = refs.filter(r => !fs.existsSync(path.join(SITE, dir, r.split('?')[0])));
@@ -303,6 +303,21 @@ await etapa('Site próprio com Supabase simulado', async () => {
   await page.click('#sair'); await page.waitForTimeout(800);
   ok('Sair volta para a tela de entrada', await page.isVisible('#f-login'));
   ok('Site próprio sem erros no console', !erros.length, erros.slice(0, 2).join(' | '));
+  await ctx.close();
+});
+await etapa('Pacote NR-1 e proteção do formulário', async () => {
+  const { ctx, page, erros } = await abrirSim('/index.html', { width: 1280, height: 800 }, {});
+  ok('Seção do pacote NR-1 + AEP visível', await page.isVisible('#nr1 h2'));
+  await page.click('#nr1 [data-int="Diagnóstico NR-1 + AEP"]'); await page.waitForTimeout(400);
+  ok('Botão do pacote preenche o interesse no formulário', await page.$eval('#f-int', s => s.value) === 'Diagnóstico NR-1 + AEP');
+  ok('Campo isca fora da tela e fora do Tab', await page.$eval('#f-site', i => i.tabIndex === -1 && i.getBoundingClientRect().right < 0));
+  const antes = await page.evaluate(() => JSON.stringify(window.__sim?.db || window.__db || {}).length);
+  await page.fill('#f-nome', 'Robô'); await page.fill('#f-mail', 'robo@teste.local'); await page.$eval('#f-site', i => { i.value = 'http://spam'; });
+  await page.click('#f-btn'); await page.waitForTimeout(800);
+  const depois = await page.evaluate(() => JSON.stringify(window.__sim?.db || window.__db || {}).length);
+  ok('Envio de robô não grava nada', antes === depois && /Recebemos/.test(await page.textContent('#f-ok')));
+  if (AXE_TXT) { await page.evaluate(AXE_TXT); const v = await page.evaluate(async () => (await axe.run(document.getElementById('nr1'), { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations.map(x => `${x.id} (${x.nodes.length}): ${x.nodes[0]?.target.join(' ')}`)); ok('Acessibilidade sem violações: seção NR-1', !v.length, v.slice(0, 3).join(' | ')); }
+  ok('Seção NR-1 sem erros no console', !erros.length, erros.slice(0, 2).join(' | '));
   await ctx.close();
 });
 await etapa('Guia de métodos', async () => {

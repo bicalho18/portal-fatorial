@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bicalho18.github.io/portal-fatorial/sitemap.xml

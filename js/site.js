@@ -53,6 +53,8 @@ $('f-cad').addEventListener('submit', async e => {
   e.preventDefault();
   const ok = $('f-ok'), btn = $('f-btn');
   const lead = { nome:$('f-nome').value.trim(), email:$('f-mail').value.trim(), org:$('f-org').value.trim(), interesse:$('f-int').value, mensagem:$('f-msg').value.trim(), quando:new Date().toISOString(), aviso:'formulario-v2' };
+  /* Robôs preenchem o campo escondido: finge sucesso e não grava nada */
+  if ($('f-site') && $('f-site').value) { ok.textContent = 'Recebemos seu pedido. A resposta vem pelo e-mail informado.'; ok.hidden = false; $('f-cad').reset(); return; }
   if (Date.now() - (window.__ultimoEnvio || 0) < 30000) { ok.textContent = 'Pedido já enviado. Aguarde um instante antes de enviar outro.'; ok.hidden = false; return; }
   btn.disabled = true; btn.textContent = 'Enviando…';
   try {

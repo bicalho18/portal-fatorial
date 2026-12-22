@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portal Fatorial</title>
 <meta name="claude:search" content="Portal do Fatorial, de ergonomia e fatores humanos: serviços de análise ergonômica (AEP e AET), treinamentos, palestras e consultoria; calculadoras gratuitas de triagem NIOSH, RULA, REBA, Moore e Garg e NASA-TLX, com memorial de cálculo; um guia de métodos de ergonomia com seletor "Qual método usar?"; o ErgoVis, análise postural por vídeo processada no navegador; demonstrações das plataformas ErgoSentry e PsicoRisco; jogos de fatores humanos para SIPAT e DDS; e um formulário para pedir proposta ou demonstração. O dono edita os serviços e lê os pedidos num painel restrito. Visual em branco, azul-marinho e verde, com vinheta animada do logotipo.">
+<meta name="description" content="Diagnóstico de riscos psicossociais da NR-1 com AEP da NR-17, análises ergonômicas, treinamentos e palestras. Calculadoras gratuitas de NIOSH, RULA, REBA, Moore e Garg e NASA-TLX, com memorial de cálculo.">
+<link rel="canonical" href="https://bicalho18.github.io/portal-fatorial/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Fatorial">
+<meta property="og:title" content="Fatorial: ergonomia e fatores humanos aplicados ao trabalho real">
+<meta property="og:description" content="Diagnóstico NR-1 + AEP, análises ergonômicas e calculadoras gratuitas de RULA, REBA, NIOSH e NASA-TLX.">
+<meta property="og:url" content="https://bicalho18.github.io/portal-fatorial/">
+<meta property="og:image" content="https://bicalho18.github.io/portal-fatorial/thumb.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="artifact-thumbnail" href="thumb.png">
 <link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -21,7 +31,7 @@
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="Fatorial, início"><img src="img/logo.webp" alt="Fatorial" width="114" height="38"><img class="ico" src="img/icon.webp" alt="Fatorial"></a>
-    <nav class="links" id="links" aria-label="Principal"><a href="#servicos">Serviços</a><a href="#ferramentas">Ferramentas</a><a href="#metodos">Métodos</a><a href="ergovis/index.html">ErgoVis</a><a href="#plataformas">Plataformas</a><a href="#jogos">Jogos</a><a href="#faq">Dúvidas</a></nav>
+    <nav class="links" id="links" aria-label="Principal"><a href="#nr1">NR-1</a><a href="#servicos">Serviços</a><a href="#ferramentas">Ferramentas</a><a href="#metodos">Métodos</a><a href="ergovis/index.html">ErgoVis</a><a href="#plataformas">Plataformas</a><a href="#jogos">Jogos</a><a href="#faq">Dúvidas</a></nav>
     <a class="btn" href="#cadastro" data-int="Proposta de serviço">Pedir proposta</a>
     <button class="btn ghost menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   </div>
@@ -41,6 +51,24 @@
       <a href="ergovis/index.html"><b>ErgoVis</b><span>Postura por vídeo, processada no seu navegador</span></a>
       <a href="#jogos"><b>Jogos para SIPAT e DDS</b><span>Demonstração para projetar na TV ou abrir no celular</span></a>
     </nav>
+  </div>
+</section>
+
+<section class="band nr1" id="nr1">
+  <div class="wrap two">
+    <div>
+      <span class="k">Novo · NR-1 e NR-17</span>
+      <h2>Diagnóstico NR-1 + AEP, em um só pacote</h2>
+      <p class="lead">Desde maio de 2026, a NR-1 exige que os fatores de risco psicossociais façam parte do gerenciamento de riscos ocupacionais. A NR-17 já exigia a avaliação ergonômica preliminar. Fazemos as duas juntas, com escopo e preço fechados por porte da empresa.</p>
+      <div class="hero-cta"><a class="btn" href="#cadastro" data-int="Diagnóstico NR-1 + AEP">Pedir proposta do pacote</a><a class="btn ghost" href="#ferramentas">Ver as ferramentas</a></div>
+    </div>
+    <ul class="nr1-lista">
+      <li><b>Riscos psicossociais</b><span>Questionário validado, on-line e anônimo, com resultado por setor, nunca por pessoa.</span></li>
+      <li><b>AEP de todas as funções</b><span>Visita técnica e conversa com trabalhadores e lideranças.</span></li>
+      <li><b>Métodos com memorial de cálculo</b><span>RULA, REBA, NIOSH, Moore e Garg, NASA-TLX e análise de vídeo, quando a atividade pede.</span></li>
+      <li><b>Pronto para o PGR</b><span>Inventário de riscos ergonômicos e psicossociais e plano de ação priorizado.</span></li>
+      <li><b>Apresentação para a liderança</b><span>Resultados explicados em linguagem direta, com próximos passos.</span></li>
+    </ul>
   </div>
 </section>
 
@@ -150,7 +178,8 @@
       <label>Nome<input id="f-nome" required autocomplete="name" maxlength="120"></label>
       <label>E-mail profissional<input id="f-mail" type="email" required autocomplete="email" maxlength="160"></label>
       <label><span>Empresa ou instituição <span class="small mute">(opcional)</span></span><input id="f-org" autocomplete="organization" maxlength="160"></label>
-      <label>Interesse<select id="f-int"><option>Proposta de serviço</option><option>Análise ergonômica (AEP/AET)</option><option>Treinamento</option><option>Palestra</option><option>Consultoria</option><option>Jogos para SIPAT</option><option>Demonstração ErgoSentry</option><option>Demonstração PsicoRisco</option><option>ErgoVis para Windows</option></select></label>
+      <label>Interesse<select id="f-int"><option>Proposta de serviço</option><option>Diagnóstico NR-1 + AEP</option><option>Análise ergonômica (AEP/AET)</option><option>Treinamento</option><option>Palestra</option><option>Consultoria</option><option>Jogos para SIPAT</option><option>Demonstração ErgoSentry</option><option>Demonstração PsicoRisco</option><option>ErgoVis para Windows</option></select></label>
+      <label class="hp" aria-hidden="true">Site<input id="f-site" tabindex="-1" autocomplete="off"></label>
       <label class="full"><span>Mensagem <span class="small mute">(opcional)</span></span><textarea id="f-msg" rows="4" maxlength="1000"></textarea></label>
       <p class="small mute full" id="f-aviso">Usamos estes dados apenas para responder a este pedido. Não envie prontuários, laudos médicos, CPF, vídeos de trabalhadores ou outros dados sensíveis por aqui.</p>
       <div class="full"><button class="btn" type="submit" id="f-btn">Enviar pedido</button></div>
