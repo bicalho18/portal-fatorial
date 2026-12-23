@@ -25,7 +25,7 @@ jobs:
       - name: Separar os arquivos do site
         run: |
           mkdir _site
-          cp -r index.html thumb.png robots.txt sitemap.xml css js img fonts media ergovis _site/
+          cp -r index.html thumb.png robots.txt sitemap.xml artigos css js img fonts media ergovis _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

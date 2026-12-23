@@ -23,7 +23,7 @@ for (const f of todos.filter(f => f.endsWith('.html'))) {
 }
 const FICTICIOS = ['fatorial.example', '5555-0100', 'Altura Industrial', 'Kinetica Labs', 'Eixo Robótica', 'Movere Tech', 'Ergo Consultoria Sul', 'Torq Ferramentas', 'Posto Mobiliário', 'Preços de exemplo', 'exemplos fictícios', 'Curso on-line de AET'];
 for (const f of textos) { const t = ler(f); const achou = FICTICIOS.filter(x => t.includes(x)); ok(`Sem dados fictícios: ${f}`, !achou.length, achou.join(', ')); }
-for (const f of textos) { const t = ler(f).replace(/\/\*[\s\S]*?\*\//g, ''); const ext = (t.match(/(?:src|href)=["']https?:\/\/[^"']+|url\(\s*["']?https?:\/\/[^)"']+|@import\s+["']https?:[^"']+/g) || []).filter(u => !/claude\.ai|bicalho18\.github\.io\/portal-fatorial/.test(u)); ok(`Sem recursos de outros sites: ${f}`, !ext.length, ext.slice(0, 2).join(' ')); }
+for (const f of textos) { const t = ler(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/<a\s[^>]*href=["']https?:[^>]*>/g, '').replace(/<meta\s[^>]*>/g, ''); const ext = (t.match(/(?:src|href)=["']https?:\/\/[^"']+|url\(\s*["']?https?:\/\/[^)"']+|@import\s+["']https?:[^"']+/g) || []).filter(u => !/claude\.ai|bicalho18\.github\.io\/portal-fatorial/.test(u)); ok(`Sem recursos de outros sites: ${f}`, !ext.length, ext.slice(0, 2).join(' ')); }
 for (const f of todos.filter(f => /\.(html|css)$/.test(f))) {
   const t = ler(f), dir = path.dirname(f), refs = [...t.matchAll(/(?:src|href)=["']([^"'#:]+?)["']|url\(\s*["']?([^)"':]+?)["']?\s*\)/g)].map(m => m[1] || m[2]).filter(r => r && !r.startsWith('data') && !r.startsWith('//'));
   const falta = refs.filter(r => !fs.existsSync(path.join(SITE, dir, r.split('?')[0])));
@@ -318,6 +318,21 @@ await etapa('Pacote NR-1 e proteção do formulário', async () => {
   ok('Envio de robô não grava nada', antes === depois && /Recebemos/.test(await page.textContent('#f-ok')));
   if (AXE_TXT) { await page.evaluate(AXE_TXT); const v = await page.evaluate(async () => (await axe.run(document.getElementById('nr1'), { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations.map(x => `${x.id} (${x.nodes.length}): ${x.nodes[0]?.target.join(' ')}`)); ok('Acessibilidade sem violações: seção NR-1', !v.length, v.slice(0, 3).join(' | ')); }
   ok('Seção NR-1 sem erros no console', !erros.length, erros.slice(0, 2).join(' | '));
+  await ctx.close();
+});
+await etapa('Artigo NR-1', async () => {
+  for (const [nome, vp] of [['computador', { width: 1280, height: 800 }], ['celular', { width: 390, height: 844 }]]) {
+    const { ctx, page, erros, fora } = await abrir('/artigos/nr1-riscos-psicossociais.html', vp);
+    ok(`Artigo NR-1 sem erros no ${nome}`, !erros.length, erros.slice(0, 2).join(' | '));
+    ok(`Artigo NR-1 não carrega outros sites no ${nome}`, !fora.length, fora.slice(0, 2).join(' '));
+    ok(`Artigo NR-1 sem rolagem lateral no ${nome}`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    ok(`Artigo NR-1 com estilo e fontes no ${nome}`, await page.evaluate(async () => { await document.fonts.ready; return getComputedStyle(document.querySelector('.art-topo')).backgroundColor !== 'rgba(0, 0, 0, 0)'; }));
+    if (AXE_TXT) { await page.evaluate(AXE_TXT); const v = await page.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations.map(x => `${x.id} (${x.nodes.length}): ${x.nodes[0]?.target.join(' ')}`)); ok(`Acessibilidade sem violações: artigo NR-1 no ${nome}`, !v.length, v.slice(0, 3).join(' | ')); }
+    await ctx.close();
+  }
+  const { ctx, page } = await abrir('/index.html', { width: 1280, height: 800 });
+  const r = await page.evaluate(async () => (await fetch('artigos/nr1-riscos-psicossociais.html')).status);
+  ok('Portal liga para o artigo NR-1', r === 200 && await page.$('#nr1 a[href="artigos/nr1-riscos-psicossociais.html"]') !== null);
   await ctx.close();
 });
 await etapa('Guia de métodos', async () => {
