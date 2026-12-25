@@ -321,13 +321,13 @@ await etapa('Pacote NR-1 e proteção do formulário', async () => {
   await ctx.close();
 });
 await etapa('Artigo NR-1', async () => {
-  for (const [nome, vp] of [['computador', { width: 1280, height: 800 }], ['celular', { width: 390, height: 844 }]]) {
-    const { ctx, page, erros, fora } = await abrir('/artigos/nr1-riscos-psicossociais.html', vp);
-    ok(`Artigo NR-1 sem erros no ${nome}`, !erros.length, erros.slice(0, 2).join(' | '));
-    ok(`Artigo NR-1 não carrega outros sites no ${nome}`, !fora.length, fora.slice(0, 2).join(' '));
-    ok(`Artigo NR-1 sem rolagem lateral no ${nome}`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    ok(`Artigo NR-1 com estilo e fontes no ${nome}`, await page.evaluate(async () => { await document.fonts.ready; return getComputedStyle(document.querySelector('.art-topo')).backgroundColor !== 'rgba(0, 0, 0, 0)'; }));
-    if (AXE_TXT) { await page.evaluate(AXE_TXT); const v = await page.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations.map(x => `${x.id} (${x.nodes.length}): ${x.nodes[0]?.target.join(' ')}`)); ok(`Acessibilidade sem violações: artigo NR-1 no ${nome}`, !v.length, v.slice(0, 3).join(' | ')); }
+  for (const [art, rot] of [['nr1-riscos-psicossociais', 'NR-1'], ['aep-nr17', 'AEP']]) for (const [nome, vp] of [['computador', { width: 1280, height: 800 }], ['celular', { width: 390, height: 844 }]]) {
+    const { ctx, page, erros, fora } = await abrir(`/artigos/${art}.html`, vp);
+    ok(`Artigo ${rot} sem erros no ${nome}`, !erros.length, erros.slice(0, 2).join(' | '));
+    ok(`Artigo ${rot} não carrega outros sites no ${nome}`, !fora.length, fora.slice(0, 2).join(' '));
+    ok(`Artigo ${rot} sem rolagem lateral no ${nome}`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    ok(`Artigo ${rot} com estilo e fontes no ${nome}`, await page.evaluate(async () => { await document.fonts.ready; return getComputedStyle(document.querySelector('.art-topo')).backgroundColor !== 'rgba(0, 0, 0, 0)'; }));
+    if (AXE_TXT) { await page.evaluate(AXE_TXT); const v = await page.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations.map(x => `${x.id} (${x.nodes.length}): ${x.nodes[0]?.target.join(' ')}`)); ok(`Acessibilidade sem violações: artigo ${rot} no ${nome}`, !v.length, v.slice(0, 3).join(' | ')); }
     await ctx.close();
   }
   const { ctx, page } = await abrir('/index.html', { width: 1280, height: 800 });

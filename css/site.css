@@ -409,3 +409,4 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none}
 .art-cta p{color:#c8d4e4;margin:0}
 .art-fontes li{margin-bottom:6px;font-size:15px}
 .art-corpo p{margin:0 0 16px}
+.art-tab{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0 16px}.art-tab th,.art-tab td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.art-tab th{color:var(--mute);font-size:14px}
